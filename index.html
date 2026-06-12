@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AgroCarbono Zero | Sustentabilidade no Campo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" data-page="home"><i class="fas fa-leaf"></i> Carbono Zero</button>
+    <button class="tab-btn" data-page="precos"><i class="fas fa-chart-line"></i> Preço da Saca</button>
+    <button class="tab-btn" data-page="clima"><i class="fas fa-cloud-sun"></i> Previsão do Tempo</button>
+    <button class="tab-btn" data-page="dicas"><i class="fas fa-seedling"></i> Dicas + Missões</button>
+</div>
+
+<!-- PÁGINA 1: CALCULADORA CARBONO -->
+<div id="home" class="page active-page">
+    <div class="card">
+        <h2><i class="fas fa-tractor"></i> Desafio Carbono Zero</h2>
+        <p class="sub">Calcule sua pegada e receba plano de compensação</p>
+        <div class="form-group">
+            <label>⛽ Tipo de Combustível</label>
+            <select id="combustivelCalc">
+                <option value="diesel">Diesel Comum (2.68 kg CO₂/L)</option>
+                <option value="biodiesel">Biodiesel B100 (1.95 kg CO₂/L) 🌱</option>
+            </select>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>🚜 Consumo (L/hora)</label>
+                <input type="number" id="consumoL" value="12" step="0.5">
+            </div>
+            <div class="form-group">
+                <label>⏱️ Horas trabalhadas</label>
+                <input type="number" id="horasTrab" value="80" step="10">
+            </div>
+        </div>
+        <button class="btn-primary" id="calcularBtn"><i class="fas fa-calculator"></i> Analisar impacto</button>
+        
+        <div id="resultCarbon" style="margin-top: 24px; display: none;">
+            <div class="badge-result" style="margin-bottom: 16px;">
+                <span id="notaEco" style="font-size: 2rem; font-weight:800;">A+</span>
+                <p id="statusMsg" style="font-weight:500;">Excelente sustentabilidade</p>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+            <div class="grid-2">
+                <div><i class="fas fa-smog"></i> <strong>CO₂ total</strong><br><span id="emissaoTotal">0 kg</span></div>
+                <div><i class="fas fa-tree"></i> <strong>Árvores/ano</strong><br><span id="arvoresNeed">0</span> árvores</div>
+            </div>
+            <div class="dica-lista" id="dicasCarbon"></div>
+        </div>
+    </div>
+    <div class="card">
+        <h3><i class="fas fa-chart-simple"></i> Entenda seus dados</h3>
+        <p>🌍 Para neutralizar 1 tonelada de CO₂, são necessárias ~6 árvores nativas por ano. Quanto maior sua nota, mais sustentável sua operação.</p>
+        <p>⭐ Notas: A (até 500kg CO₂), B (501-1200), C (1201-2500), D/E acima.</p>
+    </div>
+</div>
+
+<!-- PÁGINA 2: PREÇO DA SACA (soja, milho, café) -->
+<div id="precos" class="page">
+    <div class="card">
+        <h2><i class="fas fa-dollar-sign"></i> Preço da Saca (60kg)</h2>
+        <p class="sub">Cotações simuladas em tempo real - mercado agro sustentável</p>
+        <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="badge-result" style="background:#faf3e0;">
+                <i class="fas fa-soybean"></i> <strong>Soja</strong><br>
+                <span id="precoSoja" class="price-highlight">R$ --</span>
+            </div>
+            <div class="badge-result" style="background:#faf3e0;">
+                <i class="fas fa-wheat-alt"></i> <strong>Milho</strong><br>
+                <span id="precoMilho" class="price-highlight">R$ --</span>
+            </div>
+            <div class="badge-result" style="background:#faf3e0;">
+                <i class="fas fa-mug-hot"></i> <strong>Café Arábica</strong><br>
+                <span id="precoCafe" class="price-highlight">R$ --</span>
+            </div>
+        </div>
+        <button id="atualizarPrecos" class="btn-primary" style="background:#558b2f;"><i class="fas fa-sync-alt"></i> Atualizar cotações</button>
+        <p style="margin-top: 18px; font-size:0.8rem;"><i class="fas fa-chart-line"></i> *Dados simulados com base em tendências + premium para produtores carbono-zero (+5% bônus). Quanto menor sua pegada, maior o bônus teórico.</p>
+    </div>
+    <div class="card">
+        <h3><i class="fas fa-hand-holding-usd"></i> Crédito Verde na prática</h3>
+        <p>Propriedades com pegada reduzida podem acessar linhas de crédito com juros menores e selos de sustentabilidade que valorizam a saca em até 12%.</p>
+    </div>
+</div>
+
+<!-- PÁGINA 3: PREVISÃO DO TEMPO (clima para agricultura) -->
+<div id="clima" class="page">
+    <div class="card">
+        <h2><i class="fas fa-sun-plant-wilt"></i> Previsão do tempo - Região Centro-Oeste</h2>
+        <p class="sub">Dados meteorológicos para planejamento agrícola</p>
+        <div class="grid-2" id="climaContainer">
+            <div><i class="fas fa-calendar-day"></i> <strong>Hoje</strong><br>
+                <span id="climaHoje">🌤️ 28°C / 18°C, umidade 65%</span><br>
+                <span id="chuvaHoje">🌧️ Chance chuva: 20%</span>
+            </div>
+            <div><i class="fas fa-calendar-week"></i> <strong>Amanhã</strong><br>
+                <span id="climaAmanha">⛅ 30°C / 19°C</span><br>
+                <span id="chuvaAmanha">💧 Vento 12 km/h</span>
+            </div>
+            <div><i class="fas fa-calendar-alt"></i> <strong>+3 dias</strong><br>
+                <span id="clima3dias">🌦️ Possibilidade de pancadas</span>
+            </div>
+            <div><i class="fas fa-tachometer-alt"></i> <strong>Índice UV</strong><br>
+                <span id="uvIndex">Alto (7) - recomendado proteção</span>
+            </div>
+        </div>
+        <button id="atualizarClimaBtn" class="btn-primary" style="background:#3b7a5e;"><i class="fas fa-cloud-rain"></i> Atualizar previsão dinâmica</button>
+        <div class="badge-result" style="margin-top: 18px;">
+            <i class="fas fa-seedling"></i> Dica climática: <span id="dicaClima">Próximos dias favoráveis para plantio de cobertura verde.</span>
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA 4: DICAS + MISSÕES AVANÇADAS -->
+<div id="dicas" class="page">
+    <div class="card">
+        <h2><i class="fas fa-clipboard-list"></i> Missões Sustentáveis</h2>
+        <p class="sub">Desafios semanais para reduzir emissões e ganhar bônus</p>
+        <ul id="listaMissoes" class="dica-lista"></ul>
+        <button id="novaMissaoBtn" class="btn-primary"><i class="fas fa-plus-circle"></i> Nova missão aleatória</button>
+    </div>
+    <div class="card">
+        <h3><i class="fas fa-lightbulb"></i> Dicas avançadas Carbono Zero</h3>
+        <div id="dicasAvancadas" style="background:#eef1e5; border-radius: 28px; padding: 16px;">
+            <p>🌱 Utilize biodiesel de fonte certificada — reduz até 25% das emissões.</p>
+            <p>📊 Monitore sua frota com telemetria para diminuir consumo ocioso.</p>
+            <p>💰 Participe de programas de carbono: cada tonelada evitada pode gerar créditos negociáveis.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    🌍 AgroCarbono Zero — tecnologia verde para o agro sustentável. Dados simulados para conscientização.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
